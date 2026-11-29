@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rețete - TheMealDB</title>
+    <link rel="stylesheet" href="{% static 'CSS/meals_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <h1>Comunitatea TW</h1>
+            <nav>
+                <a href="{% url 'home' %}">Acasă</a>
+                <a href="{% url 'universities' %}">Universități</a>
+                <a href="{% url 'chatbot' %}">Chatbot</a>
+                <a href="{% url 'galerie' %}">Galerie</a>
+                <a href="{% url 'meals' %}">Rețete</a>
+                <a href="{% url 'login' %}">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="glass-container">
+        <h2>Căutare Rețete (TheMealDB API)</h2>
+
+        <form id="searchForm">
+            <input id="queryInput" type="text" placeholder="Caută o rețetă (ex: pasta, chicken, cake)...">
+            <button id="searchBtn" type="submit">Search</button>
+        </form>
+
+        <p id="status" aria-live="polite"></p>
+
+        <div id="results"></div>
+    </main>
+
+    <script src="{% static 'JS/meals.js' %}"></script>
+    <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+</html>

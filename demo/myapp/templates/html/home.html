@@ -14,6 +14,7 @@
             <h1>Comunitatea de Tehnologii Web 2025</h1>
             <nav>
                 <a href="{% url 'home' %}">Acasă</a>
+                <a href="{% url 'meals' %}">Rețete</a>
                 <a href="#">Setări</a>
                 <a href="{% url 'login' %}">Logout</a>
             </nav>
@@ -44,6 +45,12 @@
                 <h2>Galerie Foto</h2>
                 <p>Explorează imagini și animații din cadrul proiectelor noastre.</p>
                 <a href="{% url 'galerie' %}" class="btn">Vezi mai mult</a>
+            </div>
+
+            <div class="column">
+                <h2>Căutare Rețete</h2>
+                <p>Explorează rețete culinare folosind TheMealDB API.</p>
+                <a href="{% url 'meals' %}" class="btn">Vezi mai mult</a>
             </div>
         </section>
     </main>

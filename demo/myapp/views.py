@@ -20,3 +20,6 @@ def universities(request):
 
 def galerie(request):
     return render(request, 'html/galerie.html')
+
+def meals(request):
+    return render(request, 'html/meals.html')
