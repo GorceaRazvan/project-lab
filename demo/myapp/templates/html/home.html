@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acasă - Comunitatea TW</title>
     <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/reviews_style.css' %}">
     <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
 </head>
 <body>
@@ -52,6 +53,32 @@
                 <p>Explorează rețete culinare folosind TheMealDB API.</p>
                 <a href="{% url 'meals' %}" class="btn">Vezi mai mult</a>
             </div>
+        </section>
+
+        <section class="reviews-section">
+            <div class="reviews-header">
+                <h2>Reviews</h2>
+                <a href="{% url 'submit_review' %}" class="btn review-add-btn">Leave a Review</a>
+            </div>
+
+            <ul class="reviews-list">
+                {% for review in reviews %}
+                <li class="review-item">
+                    <div class="review-meta">
+                        <strong>{{ review.email }}</strong>
+                        <span>{{ review.date|date:"d M Y, H:i" }}</span>
+                    </div>
+                    <p class="review-rating">Rating: {{ review.rating }} / 5</p>
+                    <p class="review-comment">{{ review.comment }}</p>
+                    <div class="review-actions">
+                        <a href="{% url 'update_review' review.id %}" class="btn-sm edit">Update</a>
+                        <a href="{% url 'delete_review' review.id %}" class="btn-sm delete">Delete</a>
+                    </div>
+                </li>
+                {% empty %}
+                <li class="review-empty">Nu există recenzii încă. Fii primul care lasă un review!</li>
+                {% endfor %}
+            </ul>
         </section>
     </main>
 

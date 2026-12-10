@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Review</title>
+    <link rel="stylesheet" href="{% static 'CSS/reviews_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body class="review-page-body">
+    <main class="review-card-container">
+        <h1>Submit a Review</h1>
+        <form method="post" class="review-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Submit Review</button>
+                <a href="{% url 'home' %}" class="btn-secondary">Back to Home</a>
+            </div>
+        </form>
+    </main>
+    <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+</html>
