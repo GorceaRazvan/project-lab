@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-.review-page-body {
+/* Layout pentru paginile dedicate de Submit / Update / Delete Review */
+body.review-page-body,
+body:not(:has(header)) {
     margin: 0;
     padding: 40px 20px;
     min-height: 100vh;
@@ -8,6 +10,7 @@
     background: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #0f172a 50%, #020617 100%);
     color: #f8fafc;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     box-sizing: border-box;
@@ -26,7 +29,8 @@
     box-sizing: border-box;
 }
 
-.review-card-container h1 {
+.review-card-container h1,
+body:not(:has(header)) > h1 {
     margin-top: 0;
     margin-bottom: 24px;
     font-size: 26px;
@@ -34,13 +38,40 @@
     text-align: center;
 }
 
-.review-form p {
-    margin-bottom: 18px;
+/* Formularele de Submit, Update și Delete */
+.review-form,
+body:not(:has(header)) form {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 26px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
 }
 
-.review-form label {
-    display: block;
-    margin-bottom: 8px;
+.review-card-container .review-form {
+    padding: 22px;
+    background: rgba(15, 23, 42, 0.45);
+    box-shadow: none;
+}
+
+.review-form p,
+body:not(:has(header)) form p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.review-form label,
+body:not(:has(header)) form label {
     font-size: 14px;
     font-weight: 600;
     color: #cbd5e1;
@@ -48,12 +79,15 @@
 
 .review-form input,
 .review-form select,
-.review-form textarea {
+.review-form textarea,
+body:not(:has(header)) form input,
+body:not(:has(header)) form select,
+body:not(:has(header)) form textarea {
     width: 100%;
     padding: 12px 14px;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(15, 23, 42, 0.75);
     color: #f8fafc;
     font-family: inherit;
     font-size: 14px;
@@ -62,74 +96,131 @@
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.review-form textarea {
+.review-form select option,
+body:not(:has(header)) form select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+.review-form textarea,
+body:not(:has(header)) form textarea {
     min-height: 110px;
     resize: vertical;
 }
 
 .review-form input:focus,
 .review-form select:focus,
-.review-form textarea:focus {
+.review-form textarea:focus,
+body:not(:has(header)) form input:focus,
+body:not(:has(header)) form select:focus,
+body:not(:has(header)) form textarea:focus {
     border-color: #38bdf8;
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
 }
 
-.delete-warning {
+/* Mesaje de eroare Django */
+.errorlist {
+    list-style: none;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+    font-size: 13px;
+}
+
+/* Text confirmare Delete */
+.delete-warning,
+body:not(:has(header)) > p {
     text-align: center;
     font-size: 16px;
     line-height: 1.6;
     color: #e2e8f0;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
+    max-width: 500px;
 }
 
 .form-actions {
     display: flex;
     gap: 12px;
-    margin-top: 24px;
+    margin-top: 8px;
 }
 
+/* Butoane Submit / Update */
 .btn-primary,
-.btn-secondary,
-.btn-danger {
+body:not(:has(header)) form button[type="submit"] {
     flex: 1;
+    width: 100%;
     padding: 12px 18px;
     border-radius: 12px;
     font-size: 14px;
     font-weight: 600;
     text-align: center;
-    text-decoration: none;
     cursor: pointer;
     border: none;
     font-family: inherit;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.btn-primary {
     background: linear-gradient(to right, #38bdf8, #2563eb);
     color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+body:not(:has(header)) form button[type="submit"]:hover {
     transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
 }
 
-.btn-danger {
+/* Buton Delete (roșu automat pentru formularul de ștergere) */
+.btn-danger,
+body:not(:has(header)) form:not(:has(select)) button[type="submit"] {
+    flex: 1;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
     background: linear-gradient(to right, #ef4444, #b91c1c);
     color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-danger:hover {
+.btn-danger:hover,
+body:not(:has(header)) form:not(:has(select)) button[type="submit"]:hover {
     transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
 }
 
-.btn-secondary {
+/* Buton / Link Back to Home & Cancel */
+.btn-secondary,
+body:not(:has(header)) > a {
+    flex: 1;
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
     background: rgba(255, 255, 255, 0.08);
     color: #e2e8f0;
     border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.15);
+.form-actions .btn-secondary {
+    margin-top: 0;
+}
+
+.btn-secondary:hover,
+body:not(:has(header)) > a:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-2px);
 }
 
 /* Secțiunea Reviews din home.html */
