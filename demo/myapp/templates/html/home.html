@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acasă - Comunitatea TW</title>
     <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
-    <link rel="stylesheet" href="{% static 'CSS/reviews_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/posts_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/review_style.css' %}">
     <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
 </head>
 <body>
@@ -52,6 +53,27 @@
                 <h2>Căutare Rețete</h2>
                 <p>Explorează rețete culinare folosind TheMealDB API.</p>
                 <a href="{% url 'meals' %}" class="btn">Vezi mai mult</a>
+            </div>
+        </section>
+
+        <section class="posts-section">
+            <h2>Postări</h2>
+            <div class="posts-grid">
+                {% block content %}
+                {% for post in posts %}
+                <article class="post-card">
+                    {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-small">
+                    {% endif %}
+                    <h3 class="post-title">{{ post.title }}</h3>
+                    <p class="post-date">Posted on {{ post.post_date }}</p>
+                    <p class="post-paragraph">{{ post.paragraph }}</p>
+                    <a href="{% url 'post_detail' post.id %}" class="btn post-detail-btn">Detalii</a>
+                </article>
+                {% empty %}
+                <p class="posts-empty">Nu există postări încă. Adaugă cel puțin 3 din panoul /admin/.</p>
+                {% endfor %}
+                {% endblock %}
             </div>
         </section>
 

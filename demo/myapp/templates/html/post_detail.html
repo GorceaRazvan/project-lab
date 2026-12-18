@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }}</title>
+    <link rel="stylesheet" href="{% static 'CSS/post_detail_style.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body>
+    <main class="post-detail-wrapper">
+        <article class="post-detail-card">
+            <h1 class="detail-title">{{ post.title }}</h1>
+            <p class="detail-date">Posted on {{ post.post_date }}</p>
+
+            {% if post.image %}
+            <img src="{{ post.image.url }}" alt="{{ post.title }}" class="detail-image">
+            {% endif %}
+
+            <p class="detail-paragraph">{{ post.paragraph }}</p>
+
+            {% if post.more_details_for_the_dedicated_page %}
+            <div class="detail-extra">
+                <h2>Detalii suplimentare</h2>
+                <p>{{ post.more_details_for_the_dedicated_page }}</p>
+            </div>
+            {% endif %}
+
+            <a href="{% url 'home' %}" class="back-btn">Înapoi la Acasă</a>
+        </article>
+    </main>
+
+    <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+</html>

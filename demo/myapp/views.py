@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Review
+from .models import Review, Post
 from .forms import ReviewForm
 
 def loading(request):
@@ -12,8 +12,13 @@ def register(request):
     return render(request, 'html/register.html')
 
 def home(request):
+    posts = Post.objects.all().order_by('-post_date')
     reviews = Review.objects.all().order_by('-date')
-    return render(request, 'html/home.html', {'reviews': reviews})
+    return render(request, 'html/home.html', {'posts': posts, 'reviews': reviews})
+
+def post_detail(request, post_id):
+    post = get_object_or_404(Post, pk=post_id)
+    return render(request, 'html/post_detail.html', {'post': post})
 
 def chatbot(request):
     return render(request, 'html/chatbot.html')
